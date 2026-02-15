@@ -12,7 +12,7 @@ The goal of this project was to understand the transaction structure and UTXO mo
 
 ## 🚀 Live Demo
 
-[Insert Vercel/Netlify URL here]
+https://btc-transaction-inspector.vercel.app
 
 ## 🛠 Tech Stack
 
@@ -48,11 +48,11 @@ cd bitcoin-tx-inspector
 
 ## 📝 Example Transaction Hash
 
-Try this one:
+Try this one: (to check that it works)
 ```
-3b7d...
+f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16
 ```
-(Use a real recent txid from blockstream.info)
+(Use a real recent txid from blockstream.info & verify it that it works on the current blockchain data.)
 
 ## 🎯 Future Enhancements
 
@@ -63,4 +63,3 @@ Try this one:
 
 ---
 
-This project is an early step toward deeper protocol-level understanding.
