@@ -8,7 +8,6 @@ const results = document.getElementById('results');
 
 const API_BASE = 'https://blockstream.info/api';
 
-// Event Listeners
 inspectBtn.addEventListener('click', inspectTransaction);
 txidInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') inspectTransaction();
