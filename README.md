@@ -49,6 +49,8 @@ cd bitcoin-tx-inspector
 ## 📝 Example Transaction Hash
 
 Try this one: (to check that it works)
+This is the famous Bitcoin Pizza transaction from 2010 - 
+the first real-world Bitcoin purchase.
 ```
 f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16
 ```
