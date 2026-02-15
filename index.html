@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Transaction Inspector</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⛓️ Bitcoin Transaction Inspector</h1>
+            <p class="subtitle">Inspect raw Bitcoin transaction data using transaction hash</p>
+        </header>
+
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="txidInput" 
+                placeholder="Enter transaction hash (txid)"
+                autocomplete="off"
+            />
+            <button id="inspectBtn">Inspect Transaction</button>
+        </div>
+
+        <div id="errorMessage" class="error hidden"></div>
+        <div id="loading" class="loading hidden">Loading transaction data...</div>
+
+        <div id="results" class="results hidden">
+            <div class="section">
+                <h2>📊 Transaction Overview</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Transaction ID:</span>
+                        <span id="txid" class="value mono"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Block Height:</span>
+                        <span id="blockHeight" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Confirmations:</span>
+                        <span id="confirmations" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Size:</span>
+                        <span id="size" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Weight:</span>
+                        <span id="weight" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Fee:</span>
+                        <span id="fee" class="value btc"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📥 Inputs (<span id="inputCount"></span>)</h2>
+                <div id="inputs" class="transaction-list"></div>
+            </div>
+
+            <div class="section">
+                <h2>📤 Outputs (<span id="outputCount"></span>)</h2>
+                <div id="outputs" class="transaction-list"></div>
+            </div>
+
+            <div class="section">
+                <h2>💰 Value Summary</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Total Input Value:</span>
+                        <span id="totalInput" class="value btc"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Total Output Value:</span>
+                        <span id="totalOutput" class="value btc"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Data powered by <a href="https://blockstream.info" target="_blank">Blockstream API</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
