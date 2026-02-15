@@ -1,11 +1,11 @@
-// DOM Elements
+
 const txidInput = document.getElementById('txidInput');
 const inspectBtn = document.getElementById('inspectBtn');
 const errorMessage = document.getElementById('errorMessage');
 const loading = document.getElementById('loading');
 const results = document.getElementById('results');
 
-// API Base URL
+
 const API_BASE = 'https://blockstream.info/api';
 
 // Event Listeners
@@ -14,11 +14,11 @@ txidInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') inspectTransaction();
 });
 
-// Main Function
+
 async function inspectTransaction() {
     const txid = txidInput.value.trim();
     
-    // Validation
+  
     if (!txid) {
         showError('Please enter a transaction hash');
         return;
@@ -29,24 +29,23 @@ async function inspectTransaction() {
         return;
     }
     
-    // Reset UI
     hideError();
     hideResults();
     showLoading();
     
     try {
-        // Fetch transaction data
+       
         const txData = await fetchTransaction(txid);
         
-        // Fetch input values (this is the tricky part)
+        
         const inputValues = await fetchInputValues(txData.vin);
         
-        // Calculate totals and fee
+     
         const totalInput = inputValues.reduce((sum, val) => sum + val, 0);
         const totalOutput = txData.vout.reduce((sum, out) => sum + out.value, 0);
         const fee = totalInput - totalOutput;
         
-        // Display results
+
         displayTransaction(txData, inputValues, totalInput, totalOutput, fee);
         
     } catch (error) {
@@ -56,7 +55,7 @@ async function inspectTransaction() {
     }
 }
 
-// Fetch transaction from API
+
 async function fetchTransaction(txid) {
     const response = await fetch(`${API_BASE}/tx/${txid}`);
     
@@ -67,13 +66,13 @@ async function fetchTransaction(txid) {
     return await response.json();
 }
 
-// Fetch input values (must query previous transactions)
+
 async function fetchInputValues(inputs) {
     const values = [];
     
     for (const input of inputs) {
         if (input.is_coinbase) {
-            values.push(0); // Coinbase transactions have no previous output
+            values.push(0); 
         } else {
             try {
                 const prevTx = await fetchTransaction(input.txid);
@@ -89,9 +88,9 @@ async function fetchInputValues(inputs) {
     return values;
 }
 
-// Display transaction data
+
 function displayTransaction(tx, inputValues, totalInput, totalOutput, fee) {
-    // Overview
+   
     document.getElementById('txid').textContent = tx.txid;
     document.getElementById('blockHeight').textContent = tx.status.block_height || 'Unconfirmed';
     document.getElementById('confirmations').textContent = tx.status.confirmed ? '✓ Confirmed' : 'Pending';
@@ -99,7 +98,7 @@ function displayTransaction(tx, inputValues, totalInput, totalOutput, fee) {
     document.getElementById('weight').textContent = `${tx.weight} WU`;
     document.getElementById('fee').textContent = satoshiToBTC(fee);
     
-    // Inputs
+  
     document.getElementById('inputCount').textContent = tx.vin.length;
     const inputsHTML = tx.vin.map((input, index) => {
         if (input.is_coinbase) {
@@ -141,12 +140,12 @@ function displayTransaction(tx, inputValues, totalInput, totalOutput, fee) {
     showResults();
 }
 
-// Utility: Convert satoshis to BTC
+
 function satoshiToBTC(satoshis) {
     return (satoshis / 100000000).toFixed(8);
 }
 
-// UI Helpers
+
 function showError(message) {
     errorMessage.textContent = message;
     errorMessage.classList.remove('hidden');
